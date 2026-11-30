@@ -71,18 +71,6 @@ async def receive_uid(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
-def main():
-    app = ApplicationBuilder().token(TOKEN).build()
-
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CommandHandler("id", get_id))
-    app.add_handler(
-        MessageHandler(filters.TEXT & ~filters.COMMAND, receive_uid)
-    )
-
-    print("Bot is running!")
-    app.run_polling()
-
 
 async def main():
     app = ApplicationBuilder().token(TOKEN).build()
